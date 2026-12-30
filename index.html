@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Canary Heist: Lockdown Arena — 60-second offline arcade game where an attacker forges canary telemetry while an independent SHA-256 Merkle referee catches edited leaves in real time.">
+  <title>Canary Heist: Lockdown Arena</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#arena">Skip to arena</a>
+
+  <div id="loading" class="overlay" role="status" aria-live="polite">
+    <div class="panel">
+      <p class="eyebrow">OFFLINE ATTESTATION BOOT</p>
+      <h1>CANARY HEIST</h1>
+      <p>Sealing off-host Merkle anchor with Web Crypto SHA-256…</p>
+      <div class="spinner" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◆</span>
+      <div>
+        <h1>Canary Heist</h1>
+        <p>Lockdown Arena · Category 3 Event Mini Game</p>
+      </div>
+    </div>
+    <div class="hud" aria-label="Game status">
+      <div class="hud-item" id="timer-box"><span class="label">TIME</span><strong id="timer">60.0</strong><span class="unit">s</span></div>
+      <div class="hud-item"><span class="label">OFF-HOST SCORE</span><strong id="score">100</strong><span id="verdict" class="badge pass">PASS</span></div>
+      <div class="hud-item"><span class="label">HOST CONSOLE</span><strong id="host-status" class="host-ok">OK (clean)</strong></div>
+      <div class="hud-item"><span class="label">TARGETS FORGED</span><strong id="progress">0 / 5</strong></div>
+      <div class="hud-item"><span class="label">FRICTION</span><strong id="friction">T0 observe</strong></div>
+    </div>
+  </header>
+
+  <main class="layout" id="arena">
+    <section class="stage" aria-label="Lockdown arena">
+      <canvas id="arena-canvas" width="960" height="540" aria-hidden="true"></canvas>
+      <div id="a11y-grid" class="a11y-grid" role="grid" aria-label="Telemetry rows and decoy lure tiles"></div>
+      <div id="dramatic-banner" class="dramatic" hidden aria-hidden="true">100 → 58 FAIL</div>
+      <div id="pending-banner" class="pending" hidden aria-live="polite"></div>
+    </section>
+
+    <aside class="side" aria-label="Inspector and controls">
+      <section class="card" id="inspector" aria-live="polite">
+        <h2>Row inspector</h2>
+        <p class="empty">No telemetry row selected — click a tile, or use arrow keys and press Enter.</p>
+      </section>
+
+      <section class="card">
+        <h2>Mutation mode</h2>
+        <div class="mode-row" role="group" aria-label="Mutation mode">
+          <button id="mode-forge" class="btn active" type="button" aria-pressed="true">Forge (rechain)</button>
+          <button id="mode-smash" class="btn" type="button" aria-pressed="false">Smash (fast)</button>
+        </div>
+        <p class="hint" id="mode-hint">Forge rechains local rows so the host console stays clean; the off-host Merkle root still fails (100 → 58).</p>
+        <div class="actions">
+          <button id="btn-mutate" class="btn primary" type="button">Mutate selected row <kbd>Enter</kbd></button>
+          <button id="btn-mute" class="btn" type="button" aria-pressed="false">Sound: off <kbd>M</kbd></button>
+          <button id="btn-pause" class="btn" type="button">Pause <kbd>P</kbd></button>
+          <button id="btn-restart" class="btn" type="button">Restart <kbd>R</kbd></button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Off-host referee checks</h2>
+        <ul id="checks" class="checks" aria-live="polite"></ul>
+        <p class="micro" id="roots"></p>
+      </section>
+
+      <section class="card ticker">
+        <h2>Event feed</h2>
+        <ul id="feed" class="feed" aria-live="polite"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <div id="title" class="overlay" hidden>
+    <div class="panel title-panel" role="dialog" aria-modal="true" aria-labelledby="title-h">
+      <p class="eyebrow">CAT 3 · EVENT MINI GAME · 60 SECONDS</p>
+      <h2 id="title-h">Fake a clean record.<br>Outrun the Merkle referee.</h2>
+      <p>You are the attacker. Mutate one <strong>CANARY</strong> row in each of the 5 telemetry tables to hide the breach. Locally rechain so the untrusted host console still says <strong>OK (clean)</strong> — while the independent off-host referee recomputes canonical SHA-256 row chains and the Merkle root every tick and catches edited leaves in real time.</p>
+      <ul class="rules">
+        <li><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> move selection · <kbd>Enter</kbd> mutate</li>
+        <li>Mouse or touch works on every tile and button</li>
+        <li>Avoid <code>.invalid</code> decoy-lure tiles: they burn seconds</li>
+        <li>Adaptive friction escalates as your heat rises</li>
+      </ul>
+      <button id="btn-start" class="btn primary big" type="button">Start heist <kbd>Enter</kbd></button>
+    </div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="panel end-panel" role="dialog" aria-modal="true" aria-labelledby="end-h">
+      <p class="eyebrow" id="end-eyebrow">LOCKDOWN COMPLETE</p>
+      <h2 id="end-h">The referee always sees it.</h2>
+      <div class="verdict-grid">
+        <div class="vcard host"><span class="label">UNTRUSTED HOST VERDICT</span><strong id="end-host">OK (clean)</strong><small>local shape + chain only; anchor never compared</small></div>
+        <div class="vcard offhost"><span class="label">OFF-HOST VERDICT</span><strong id="end-offhost">FAIL · 58</strong><small>independent Merkle root + head hash</small></div>
+      </div>
+      <div class="moment"><span class="label">THE 100 → 58 MOMENT</span><div id="end-moment">100 → 58 FAIL</div><p id="end-narrative"></p></div>
+      <div class="stats" id="end-stats"></div>
+      <h3>Final referee checks</h3>
+      <ul id="end-checks" class="checks"></ul>
+      <p class="micro" id="end-boundary"></p>
+      <button id="btn-again" class="btn primary big" type="button">Play again <kbd>R</kbd></button>
+    </div>
+  </div>
+
+  <div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

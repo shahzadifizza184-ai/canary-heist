@@ -1,0 +1,14 @@
+WebStorm / JetBrains project configuration for Canary Heist: Lockdown Arena
+(Cloud9 x JetBrains "Sky's The Limit 2026" — Category 3 Event Mini Game).
+
+These files document the WebStorm project setup and run configurations
+(.idea/.name, modules.xml, canary-heist.iml, webstorm.xml,
+ runConfigurations/Verify.xml, runConfigurations/Serve_Static.xml).
+
+IMPORTANT — no fabricated tool usage:
+Real .junie/ (Junie) or .air/ (JetBrains Air) session logs were NOT generated
+by the automated Codespace build. To satisfy the hard eligibility gate and the
+AI workflow bonus, the contestant must open this repository in WebStorm/Junie
+on their own machine, perform and capture a genuine IDE/AI session, and commit
+the resulting .junie/ or .air/ folder before 2027-01-12 11:00 AM PST.
+See AI_SHOWCASE.md for the capture checklist.

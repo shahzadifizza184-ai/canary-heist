@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JavaScriptSettings">
+    <option name="languageLevel" value="ES_NEXT" />
+  </component>
+  <component name="JsonSchemaMappingsProjectConfiguration">
+    <state>
+      <mapOfState>
+        <entry key="package.json">
+          <value>
+            <state>
+              <class name="com.jetbrains.jsonSchema.impl.JsonSchemaState">
+                <option name="name" value="package.json" />
+              </class>
+              <object class="com.jetbrains.jsonSchema.impl.JsonSchemaObject">
+                <option name="relativePathToSchema" value="https://json.schemastore.org/package.json" />
+              </object>
+            </state>
+          </value>
+        </entry>
+      </mapOfState>
+    </state>
+  </component>
+  <component name="PropertiesComponent">
+    <property name="WebStorm.ProjectType" value="JavaScript" />
+    <property name="js.build_tools.npm.package-manager" value="npm" />
+    <property name="node.js.detected.package.eslint" value="false" />
+  </component>
+</project>

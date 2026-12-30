@@ -1,0 +1,25 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm run check
+        - npm test
+    build:
+      commands:
+        - echo "Static HTML5 Canvas app — no bundler required"
+  artifacts:
+    baseDirectory: .
+    files:
+      - 'index.html'
+      - 'styles.css'
+      - 'src/**/*'
+      - 'data/**/*'
+      - 'README.md'
+      - 'LICENSE'
+      - 'METHODOLOGY.md'
+      - 'AI_SHOWCASE.md'
+      - 'DEMO-SCRIPT.md'
+  cache:
+    paths:
+      - node_modules/**/*

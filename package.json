@@ -1,0 +1,16 @@
+{
+  "name": "canary-heist-lockdown-arena",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Offline HTML5 Canvas arcade game with an independent SHA-256 Merkle referee",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check src/verifier.js && node --check src/fixture.js && node --check src/audio.js && node --check src/game.js && node --check src/main.js && node --check tests/verifier.test.mjs",
+    "test": "node --test tests/verifier.test.mjs",
+    "start": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

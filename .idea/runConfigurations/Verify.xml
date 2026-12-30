@@ -1,0 +1,6 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Verify Merkle Referee" type="NodeJSConfigurationType" factoryName="Node.js" path-to-js-file="$PROJECT_DIR$/tests/verifier.test.mjs" working-dir="$PROJECT_DIR$">
+    <option name="applicationParameters" value="--test" />
+    <method v="2" />
+  </configuration>
+</component>
