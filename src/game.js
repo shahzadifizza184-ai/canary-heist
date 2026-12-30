@@ -452,10 +452,10 @@ export class CanaryHeistGame {
     ctx.textAlign = 'right';
     ctx.fillStyle = '#42e8ff';
     ctx.font = '700 12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`${s.timeLeft.toFixed(1)}s  ·  HEAT ${Math.round(s.heat)}`, CANVAS_W - 16, 505);
+    ctx.fillText(`${s.timeLeft.toFixed(1)}s  ·  HEAT ${Math.round(s.heat)}`, CANVAS_W - 16, 503);
     ctx.fillStyle = '#6e86a8';
-    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('Arrows navigate · Enter mutate · F mode · M sound · P pause', CANVAS_W - 16, 523);
+    ctx.font = '9px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText('Arrows navigate · Enter mutate · F mode · M sound · P pause', CANVAS_W - 16, 537);
     ctx.textAlign = 'left';
   }
 
@@ -641,9 +641,10 @@ export class CanaryHeistGame {
     }
     this.dom.endBoundary.textContent = TRUST_BOUNDARY;
     this.dom.end.hidden = false;
+    this.dom.end.querySelector('.panel').scrollTop = 0;
     this.sound.end(escaped);
     this.renderHUD();
-    $('btn-again').focus();
+    $('btn-again').focus({ preventScroll: true });
   }
 
   togglePause() {

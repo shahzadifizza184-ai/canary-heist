@@ -8,7 +8,8 @@
   "scripts": {
     "check": "node --check src/verifier.js && node --check src/fixture.js && node --check src/audio.js && node --check src/game.js && node --check src/main.js && node --check tests/verifier.test.mjs",
     "test": "node --test tests/verifier.test.mjs",
-    "start": "python3 -m http.server 8080"
+    "start": "python3 -m http.server 8080",
+    "smoke": "node tests/smoke.mjs"
   },
   "engines": {
     "node": ">=20"

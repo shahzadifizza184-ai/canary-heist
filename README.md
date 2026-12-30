@@ -19,6 +19,7 @@ ES modules require an HTTP server (opening `index.html` via `file://` is blocked
 ```bash
 npm run check     # node --check on every JS module
 npm test          # 7 deterministic verifier tests (100 PASS / 58 FAIL)
+npm run smoke     # headless Chrome CDP DOM/gameplay check (requires google-chrome)
 ```
 
 ## Controls
